@@ -129,9 +129,9 @@ function SaveOffice() {
   });
 
   return (
-    <center>
+    <section className="office-page">
       <h1>Save Office</h1>
-      <p>
+      <div className="office-form">
         <label htmlFor="officeName">Office Name: </label>
         <input
           id="officeName"
@@ -140,8 +140,6 @@ function SaveOffice() {
           value={officeName}
           onChange={(event) => setOfficeName(event.target.value)}
         />
-      </p>
-      <p>
         <label htmlFor="officeNumber">Office Number: </label>
         <input
           id="officeNumber"
@@ -152,12 +150,20 @@ function SaveOffice() {
           value={officeNumber}
           onChange={(event) => setOfficeNumber(event.target.value)}
         />
-      </p>
-      <button onClick={saveOffice}>{editingId ? "Update Office" : "Save Office"}</button>
-      {editingId && <button onClick={resetForm}>Cancel Update</button>}
+        <div className="office-form-actions">
+          <button type="button" onClick={saveOffice}>
+            {editingId ? "Update Office" : "Save Office"}
+          </button>
+          {editingId && (
+            <button type="button" onClick={resetForm}>
+              Cancel Update
+            </button>
+          )}
+        </div>
+      </div>
 
       <h2>Available Offices</h2>
-      <p>
+      <div className="office-search">
         <label htmlFor="officeSearch">Search: </label>
         <input
           id="officeSearch"
@@ -166,8 +172,8 @@ function SaveOffice() {
           value={searchText}
           onChange={(event) => setSearchText(event.target.value)}
         />
-      </p>
-      <table border="1">
+      </div>
+      <table className="office-table">
         <thead>
           <tr>
             <th>Office Name</th>
@@ -181,8 +187,8 @@ function SaveOffice() {
               <td>{office.name}</td>
               <td>{office.officeNumber}</td>
               <td>
-                <button onClick={() => startUpdate(office)}>Update</button>
-                <button onClick={() => deleteOffice(office)}>Delete</button>
+                <button type="button" onClick={() => startUpdate(office)}>Update</button>
+                <button type="button" onClick={() => deleteOffice(office)}>Delete</button>
               </td>
             </tr>
           ))}
@@ -193,7 +199,7 @@ function SaveOffice() {
           )}
         </tbody>
       </table>
-    </center>
+    </section>
   );
 }
 

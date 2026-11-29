@@ -1,0 +1,86 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #202124;
+  background: #f7f7f8;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.office-page {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.office-form,
+.office-search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.office-form input,
+.office-search input {
+  padding: 9px 10px;
+  border: 1px solid #c9c9c9;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.office-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.office-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px auto 40px;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.office-table th,
+.office-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e1e1e1;
+  text-align: left;
+}
+
+.office-table th {
+  background: #f2f2f2;
+}
+
+.office-table td:last-child {
+  white-space: nowrap;
+}
+
+.office-table button,
+.office-form button {
+  margin: 2px;
+  padding: 8px 12px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.office-table button:hover,
+.office-form button:hover {
+  background: #ededed;
+}
