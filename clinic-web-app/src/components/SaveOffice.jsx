@@ -129,19 +129,21 @@ function SaveOffice() {
   });
 
   return (
-    <section className="office-page">
-      <h1>Save Office</h1>
-      <div className="office-form">
-        <label htmlFor="officeName">Office Name: </label>
+    <section className="mx-auto w-full max-w-4xl text-center">
+      <h1 className="text-2xl font-bold text-slate-900">Save Office</h1>
+      <div className="my-4 flex flex-wrap items-center justify-center gap-2.5">
+        <label className="font-medium text-slate-700" htmlFor="officeName">Office Name:</label>
         <input
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
           id="officeName"
           name="officeName"
           type="text"
           value={officeName}
           onChange={(event) => setOfficeName(event.target.value)}
         />
-        <label htmlFor="officeNumber">Office Number: </label>
+        <label className="font-medium text-slate-700" htmlFor="officeNumber">Office Number:</label>
         <input
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
           id="officeNumber"
           name="officeNumber"
           type="number"
@@ -150,22 +152,23 @@ function SaveOffice() {
           value={officeNumber}
           onChange={(event) => setOfficeNumber(event.target.value)}
         />
-        <div className="office-form-actions">
-          <button type="button" onClick={saveOffice}>
+        <div className="flex gap-2">
+          <button className="rounded-lg bg-sky-600 px-4 py-2 font-semibold text-white hover:bg-sky-700" type="button" onClick={saveOffice}>
             {editingId ? "Update Office" : "Save Office"}
           </button>
           {editingId && (
-            <button type="button" onClick={resetForm}>
+            <button className="rounded-lg border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-50" type="button" onClick={resetForm}>
               Cancel Update
             </button>
           )}
         </div>
       </div>
 
-      <h2>Available Offices</h2>
-      <div className="office-search">
-        <label htmlFor="officeSearch">Search: </label>
+      <h2 className="text-xl font-semibold text-slate-900">Available Offices</h2>
+      <div className="my-4 flex flex-wrap items-center justify-center gap-2.5">
+        <label className="font-medium text-slate-700" htmlFor="officeSearch">Search:</label>
         <input
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
           id="officeSearch"
           name="officeSearch"
           type="text"
@@ -173,32 +176,34 @@ function SaveOffice() {
           onChange={(event) => setSearchText(event.target.value)}
         />
       </div>
-      <table className="office-table">
-        <thead>
+      <div className="mb-10 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+      <table className="w-full border-collapse text-left">
+        <thead className="bg-slate-50 text-xs uppercase text-slate-500">
           <tr>
-            <th>Office Name</th>
-            <th>Office Number</th>
-            <th>Action</th>
+            <th className="px-4 py-3">Office Name</th>
+            <th className="px-4 py-3">Office Number</th>
+            <th className="px-4 py-3">Action</th>
           </tr>
         </thead>
         <tbody>
           {filteredOffices.map((office) => (
-            <tr key={office.id}>
-              <td>{office.name}</td>
-              <td>{office.officeNumber}</td>
-              <td>
-                <button type="button" onClick={() => startUpdate(office)}>Update</button>
-                <button type="button" onClick={() => deleteOffice(office)}>Delete</button>
+            <tr className="border-t border-slate-100 hover:bg-slate-50" key={office.id}>
+              <td className="px-4 py-3">{office.name}</td>
+              <td className="px-4 py-3">{office.officeNumber}</td>
+              <td className="px-4 py-3 whitespace-nowrap">
+                <button className="mr-2 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold hover:bg-slate-100" type="button" onClick={() => startUpdate(office)}>Update</button>
+                <button className="rounded-lg bg-red-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-700" type="button" onClick={() => deleteOffice(office)}>Delete</button>
               </td>
             </tr>
           ))}
           {filteredOffices.length === 0 && (
             <tr>
-              <td colSpan="3">No offices found</td>
+              <td className="px-4 py-6 text-center text-slate-500" colSpan="3">No offices found</td>
             </tr>
           )}
         </tbody>
       </table>
+      </div>
     </section>
   );
 }
